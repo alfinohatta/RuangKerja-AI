@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 50% 10%; /* Deep Blue Night */
+    --foreground: 210 40% 98%; /* Almost White */
+
+    --card: 210 50% 15%; /* Dark Blue-Gray */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 50% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 95% 55%; /* Electric Cyan */
+    --primary-foreground: 210 50% 10%;
+
+    --secondary: 175 80% 40%; /* Teal */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 30% 25%;
+    --muted-foreground: 210 25% 75%;
+
+    --accent: 250 85% 65%; /* Vibrant Purple */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 30%;
+    --input: 210 40% 25%;
+    --ring: 190 95% 55%;
+    
+    --radius: 0.5rem;
+
+    --chart-1: 190 95% 55%;
+    --chart-2: 175 80% 40%;
+    --chart-3: 250 85% 65%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 210 50% 10%; /* Deep Blue Night */
+    --foreground: 210 40% 98%; /* Almost White */
+
+    --card: 210 50% 15%; /* Dark Blue-Gray */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 50% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 190 95% 55%; /* Electric Cyan */
+    --primary-foreground: 210 50% 10%;
+
+    --secondary: 175 80% 40%; /* Teal */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 30% 25%;
+    --muted-foreground: 210 25% 75%;
+
+    --accent: 250 85% 65%; /* Vibrant Purple */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 40% 30%;
+    --input: 210 40% 25%;
+    --ring: 190 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  section {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-size: 4rem 4rem;
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-position: center;
+  }
+  .bg-hyper-realistic {
+    background:
+      /* Top-left glow */
+      radial-gradient(ellipse 40% 60% at 20% 25%, hsl(var(--primary) / 0.15), transparent),
+      /* Bottom-right glow */
+      radial-gradient(ellipse 30% 50% at 80% 70%, hsl(var(--accent) / 0.1), transparent),
+      /* Central subtle texture */
+      radial-gradient(circle at center, hsl(var(--background) / 0.9), hsl(var(--background))),
+      /* Base grid */
+      linear-gradient(to right, hsl(var(--border) / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.1) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 3rem 3rem, 3rem 3rem;
+  }
+
+  /* Added for Partner Section Animation */
+  @keyframes scroll-x {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .animate-scroll-x {
+    animation: scroll-x 40s linear infinite;
+  }
+  
+  .animate-scroll-x-reverse {
+    animation: scroll-x 40s linear infinite reverse;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
